@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+@theme {
+  --font-syne: var(--font-syne);
+  --font-dm-sans: var(--font-dm-sans);
+  --color-dark: #0F1B2D;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --blue: #1E7FD8;
+  --blue-dark: #1565B0;
+  --blue-light: #EAF4FD;
+  --pink: #E91E8C;
+  --pink-light: #FDE8F4;
+  --orange: #F47C20;
+  --orange-light: #FEF3E8;
+  --dark: #0F1B2D;
+  --mid: #4A5568;
+  --muted: #718096;
+  --border: #E2E8F0;
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --radius-2xl: 32px;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-premium: 0 10px 50px -12px rgba(15, 27, 45, 0.12);
+  --shadow-blue: 0 20px 40px -15px rgba(30, 127, 216, 0.3);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
+  background-color: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-syne {
+  font-family: var(--font-syne), sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 20px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Mesh Gradient Animation */
+@keyframes mesh-pulse {
+  0% { transform: scale(1) translate(0px, 0px); }
+  50% { transform: scale(1.2) translate(30px, -20px); }
+  100% { transform: scale(1) translate(0px, 0px); }
+}
+
+.mesh-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(30, 127, 216, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(233, 30, 140, 0.08) 0%, transparent 40%);
+  z-index: 0;
+}
+
+/* Premium Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Dynamic Gradient Text */
+.text-gradient {
+  background: linear-gradient(135deg, #2563EB 0%, #DB2777 50%, #EA580C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 5s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Premium Card Hover */
+.hover-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(15, 27, 45, 0.15);
+}
+
+/* Loading Dots */
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  background: var(--blue);
+  border-radius: 50%;
+  display: inline-block;
+  animation: loading-dots 1.4s infinite ease-in-out both;
+}
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading-dots {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+/* Custom Checkbox Animation */
+.check-pulse {
+  animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.3); opacity: 0.8; }
+  80%, 100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* Hide arrow for custom selects in Firefox */
+select {
+  -moz-appearance: none;
+  text-indent: 0.01px;
+  text-overflow: '';
 }
