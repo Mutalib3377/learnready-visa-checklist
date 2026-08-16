@@ -3,6 +3,7 @@
 @theme {
   --font-syne: var(--font-syne);
   --font-dm-sans: var(--font-dm-sans);
+  --font-inter: var(--font-inter);
   --color-dark: #0F1B2D;
 }
 
@@ -83,18 +84,12 @@ h1, h2, h3, h4, .font-syne {
 
 /* Dynamic Gradient Text */
 .text-gradient {
-  background: linear-gradient(135deg, #2563EB 0%, #DB2777 50%, #EA580C 100%);
-  background-size: 200% auto;
+  background: linear-gradient(120deg, #2563EB 0%, #7C3AED 50%, #DB2777 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradient-shift 5s ease infinite;
+  background-clip: text;
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
 
 /* Premium Card Hover */
 .hover-card {

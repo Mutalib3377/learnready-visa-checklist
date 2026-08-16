@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   CheckCircle2, 
@@ -132,10 +133,16 @@ export default function Home() {
       <header className="glass sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-dark rounded-lg flex items-center justify-center text-white font-black text-base shadow-sm">L</div>
-            <span className="font-syne font-extrabold text-xl tracking-tight text-dark">
-              Learn<span className="text-blue-600">Ready</span>
-            </span>
+            <a href="https://learn-ready.com/" target="_blank" rel="noopener noreferrer">
+              <Image
+                src="/logo.png"
+                alt="LearnReady"
+                width={180}
+                height={60}
+                className="h-14 w-auto object-contain hover:opacity-80 transition-opacity"
+                priority
+              />
+            </a>
             <span className="ml-1 text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-widest">AI Tools</span>
           </div>
         </div>
@@ -147,25 +154,13 @@ export default function Home() {
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
 
         <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-blue-400 text-[10px] font-black uppercase tracking-[0.25em] mb-6"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
-            </span>
-            AI-Powered · 2026 UK Rules
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-syne font-extrabold mb-5 leading-tight tracking-tight"
+            className="text-4xl md:text-6xl font-inter font-bold mb-5 leading-[1.15] tracking-[-0.02em]"
           >
-            Your UK Visa <br />
+            Your UK Visa{' '}
             <span className="text-gradient">Document Checklist</span>
           </motion.h1>
 
@@ -205,7 +200,7 @@ export default function Home() {
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-600 via-pink-500 to-orange-500" />
 
               <div className="mb-10 text-center">
-                <h2 className="text-2xl md:text-3xl font-syne font-extrabold mb-3 tracking-tight">Tell us about your application 📋</h2>
+                <h2 className="text-2xl md:text-3xl font-inter font-bold mb-3 tracking-[-0.02em]">Tell us about your application 📋</h2>
                 <p className="text-gray-500 font-medium text-sm">Answer these quick questions and we'll generate your exact document list.</p>
               </div>
 
@@ -447,12 +442,17 @@ export default function Home() {
       <footer className="mt-24 border-t border-gray-100 pt-12 pb-10 bg-white">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-7 h-7 bg-dark rounded-lg flex items-center justify-center text-white font-black text-sm">L</div>
-            <span className="font-syne font-extrabold text-xl tracking-tight text-dark">
-              Learn<span className="text-blue-600">Ready</span>
-            </span>
+            <a href="https://learn-ready.com/" target="_blank" rel="noopener noreferrer">
+              <Image
+                src="/logo.png"
+                alt="LearnReady"
+                width={160}
+                height={54}
+                className="h-14 w-auto object-contain hover:opacity-80 transition-opacity"
+              />
+            </a>
           </div>
-          <p className="text-gray-400 text-sm font-medium mb-2">© 2026 <strong>LearnReady</strong> — UK Immigration Guidance Platform</p>
+          <p className="text-gray-400 text-sm font-medium mb-2">© 2026 <strong>LearnReady</strong> — Immigration Guidance Platform</p>
           <p className="text-gray-400 text-xs">
             This checklist is AI-generated guidance only. Requirements may vary — always verify at{' '}
             <a href="https://www.gov.uk/browse/visas-immigration" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">gov.uk</a>.
